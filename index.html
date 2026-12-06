@@ -12,6 +12,8 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; background-color: #f9fbfd; color: #1e2b37; line-height: 1.6; scroll-behavior: smooth; }
         .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Navbar */
         .navbar { background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.02); padding: 16px 0; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #eef2f6; }
         .nav-container { display: flex; justify-content: space-between; align-items: center; }
         .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
@@ -25,6 +27,7 @@
         .btn-outline { border: 1.5px solid #0a5c8c; color: #0a5c8c !important; padding: 8px 20px; border-radius: 30px; font-weight: 600; transition: all 0.2s; }
         .btn-outline:hover { background-color: #0a5c8c; color: white !important; }
         
+        /* Hero */
         .hero { padding: 80px 0 70px; background: linear-gradient(145deg, #ffffff 0%, #f1f7fc 100%); position: relative; overflow: hidden; }
         .hero-grid { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
         .hero-content { flex: 1 1 500px; }
@@ -47,31 +50,43 @@
         .pulse-dot { width: 10px; height: 10px; background: #22c55e; border-radius: 50%; display: inline-block; animation: pulse 1.6s infinite; }
         @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.2); } 100% { opacity: 1; transform: scale(1); } }
         
+        /* Products Section */
         .section-title { text-align: center; font-size: 2.3rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; color: #0a1e2b; }
         .section-sub { text-align: center; color: #4a6478; max-width: 680px; margin: 0 auto 56px; font-size: 1.1rem; }
         
         .products { padding: 80px 0; background: white; }
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
-        .card { background: #f9fbfd; border-radius: 28px; padding: 32px 26px; border: 1px solid #e3eef7; transition: all 0.25s; box-shadow: 0 6px 18px rgba(0,0,0,0.02); display: flex; flex-direction: column; }
-        .card:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -18px rgba(10,92,140,0.2); border-color: #b8d4e9; background: white; }
-        .card-icon { font-size: 2.2rem; color: #0a5c8c; margin-bottom: 24px; background: #e3f0fa; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; border-radius: 20px; }
-        .card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.01em; }
-        .card p { color: #446074; font-size: 0.96rem; flex: 1; margin-bottom: 20px; }
-        .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; gap: 12px; flex-wrap: wrap; }
-        .select-product { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: #1f4b6e; font-weight: 500; cursor: pointer; user-select: none; background: #e9f2fa; padding: 8px 14px; border-radius: 40px; border: 1px solid transparent; transition: 0.2s; }
-        .select-product:hover { background: #d6e9f7; border-color: #9bc2df; }
-        .select-product input { width: 18px; height: 18px; accent-color: #0a5c8c; cursor: pointer; margin: 0; }
-        .btn-wa-single { background: #25D366; color: white; border: none; padding: 8px 16px; border-radius: 40px; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: 0.2s; text-decoration: none; box-shadow: 0 4px 10px rgba(37,211,102,0.25); }
+        .accordion-container { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        
+        /* Accordion Item (Main Category Card) */
+        .accordion-item { background: #f9fbfd; border-radius: 24px; border: 1px solid #e3eef7; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,0.02); transition: all 0.3s; }
+        .accordion-item:hover { border-color: #b8d4e9; }
+        
+        /* Accordion Header (Clickable) */
+        .accordion-header { padding: 24px 30px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; background: white; transition: background 0.2s; }
+        .accordion-header:hover { background: #f8fcff; }
+        .accordion-title-area { display: flex; align-items: center; gap: 20px; }
+        .accordion-icon { width: 60px; height: 60px; background: #e3f0fa; color: #0a5c8c; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+        .accordion-title-area h3 { font-size: 1.4rem; font-weight: 800; color: #0a1e2b; margin-bottom: 4px; }
+        .accordion-title-area p { font-size: 0.95rem; color: #5c778e; }
+        .accordion-arrow { font-size: 1.2rem; color: #0a5c8c; transition: transform 0.3s; }
+        
+        /* Accordion Content (Hidden by default) */
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out; background: #f9fbfd; }
+        .accordion-item.active .accordion-content { max-height: 2000px; /* Enough height to show content */ }
+        .accordion-item.active .accordion-arrow { transform: rotate(180deg); }
+        
+        /* Parts List Inside Accordion */
+        .parts-list { padding: 10px 30px 30px 30px; display: flex; flex-direction: column; gap: 15px; }
+        .part-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: white; border-radius: 16px; border: 1px solid #eef2f6; transition: all 0.2s; }
+        .part-row:hover { border-color: #0a5c8c; box-shadow: 0 4px 12px rgba(10,92,140,0.08); }
+        .part-info h4 { font-size: 1.05rem; font-weight: 700; color: #0a1e2b; margin-bottom: 4px; }
+        .part-info span { font-size: 0.85rem; color: #647f96; background: #eef2f6; padding: 2px 8px; border-radius: 10px; }
+        
+        /* Individual WhatsApp Button */
+        .btn-wa-single { background: #25D366; color: white; border: none; padding: 10px 20px; border-radius: 40px; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: 0.2s; text-decoration: none; box-shadow: 0 4px 10px rgba(37,211,102,0.2); white-space: nowrap; }
         .btn-wa-single:hover { background: #128C7E; transform: scale(1.02); box-shadow: 0 6px 14px rgba(37,211,102,0.4); }
-        .btn-wa-single i { font-size: 1rem; }
         
-        .wa-float-bar { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #0b1f2b; color: white; padding: 14px 24px; border-radius: 60px; display: flex; align-items: center; gap: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); z-index: 999; border: 1px solid #2e4c61; max-width: 95%; width: auto; transition: 0.3s; opacity: 0; visibility: hidden; }
-        .wa-float-bar.active { opacity: 1; visibility: visible; }
-        .wa-float-bar .selected-list { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 0.9rem; color: #d3e5f2; max-height: 80px; overflow-y: auto; }
-        .wa-float-bar .selected-list span { background: #1e3a4d; padding: 6px 14px; border-radius: 40px; white-space: nowrap; font-size: 0.85rem; }
-        .btn-wa-multi { background: #25D366; color: white; border: none; padding: 10px 22px; border-radius: 40px; font-weight: 700; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.2s; white-space: nowrap; text-decoration: none; }
-        .btn-wa-multi:hover { background: #128C7E; }
-        
+        /* Fire Reading Banner */
         .fire-reading { background: linear-gradient(120deg, #0a1e2b 0%, #0f3449 100%); color: white; padding: 64px 0; margin: 20px 0 0; }
         .fire-grid { display: flex; align-items: center; gap: 60px; flex-wrap: wrap; }
         .fire-text { flex: 1 1 380px; }
@@ -85,12 +100,14 @@
         .fire-visual i { font-size: 5rem; color: #ffb347; filter: drop-shadow(0 0 18px rgba(255,140,0,0.4)); margin-bottom: 16px; }
         .fire-visual p { font-weight: 500; color: #e0edf9; background: rgba(0,0,0,0.2); padding: 12px 18px; border-radius: 40px; display: inline-block; font-size: 0.95rem; border: 1px solid rgba(255,255,255,0.1); }
         
+        /* Contact CTA */
         .contact-cta { padding: 70px 0; background: white; }
         .cta-box { background: linear-gradient(135deg, #e9f2fa, #ffffff); border-radius: 48px; padding: 60px 50px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 30px; border: 1px solid #d6e5f2; box-shadow: 0 20px 40px -20px rgba(10,92,140,0.15); }
         .cta-box h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; color: #0a1e2b; margin-bottom: 12px; }
         .cta-box p { color: #3e5b70; max-width: 500px; }
         .cta-actions { display: flex; gap: 16px; flex-wrap: wrap; }
         
+        /* Footer */
         footer { background: #0b1f2b; color: #b8cedf; padding: 48px 0 24px; }
         .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
         .footer-logo p { margin-top: 16px; font-size: 0.92rem; color: #93aec4; max-width: 260px; }
@@ -99,11 +116,11 @@
         .footer-col a:hover { color: #ffb347; }
         .footer-bottom { border-top: 1px solid #223b4b; padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; font-size: 0.85rem; color: #7a98af; }
         
+        /* Mobile Adjustments */
         @media (max-width: 900px) {
             .hero h1 { font-size: 2.5rem; }
             .nav-links { display: none; }
             .footer-grid { grid-template-columns: 1fr 1fr; }
-            .wa-float-bar { flex-direction: column; padding: 16px 20px; width: 95%; bottom: 15px; }
         }
         @media (max-width: 640px) {
             .hero { padding: 50px 0; }
@@ -112,6 +129,16 @@
             .cta-box { padding: 32px 24px; }
             .footer-grid { grid-template-columns: 1fr; }
             .fire-text h2 { font-size: 1.9rem; }
+            
+            /* Mobile Accordion Adjustments */
+            .accordion-header { padding: 18px 20px; }
+            .accordion-title-area { gap: 14px; }
+            .accordion-icon { width: 45px; height: 45px; font-size: 1.3rem; }
+            .accordion-title-area h3 { font-size: 1.1rem; }
+            .accordion-title-area p { font-size: 0.8rem; }
+            .parts-list { padding: 10px 15px 20px 15px; }
+            .part-row { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; }
+            .btn-wa-single { width: 100%; justify-content: center; }
         }
     </style>
 </head>
@@ -164,82 +191,314 @@
 
     <section class="products" id="products">
         <div class="container">
-            <h2 class="section-title">Our MEP products & solutions</h2>
-            <p class="section-sub">Select one or more products below, then send us a direct WhatsApp message for price and quotation.</p>
-            <div class="card-grid">
-                <!-- Cloud Fire Reading -->
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-cloud"></i></div>
-                    <h3>Cloud Fire Reading</h3>
-                    <p>Connect fire alarm panels to the cloud. Get live status, historical data, and instant alerts — all through a secure dashboard.</p>
-                    <div class="card-footer">
-                        <label class="select-product"><input type="checkbox" class="product-checkbox" data-product="Cloud Fire Reading"> Select</label>
-                        <button class="btn-wa-single" data-product="Cloud Fire Reading"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+            <h2 class="section-title">Our MEP Products & Solutions</h2>
+            <p class="section-sub">Click on any category below to view parts and get an instant price via WhatsApp.</p>
+            
+            <div class="accordion-container">
+
+                <!-- Category 1: HVAC (AC Spares) -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-title-area">
+                            <div class="accordion-icon"><i class="fas fa-snowflake"></i></div>
+                            <div>
+                                <h3>HVAC & AC Spare Parts</h3>
+                                <p>Capacitors, Contactors, Remote, Gas, Copper Pipes</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="parts-list">
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>Dual Capacitor (45+5 / 50+5 MFD)</h4>
+                                    <span>High-quality AC capacitor</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="Dual Capacitor"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>AC Contactor (2-Pole 30A/40A)</h4>
+                                    <span>Heavy-duty compressor protector</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="AC Contactor"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>Universal AC Remote</h4>
+                                    <span>Compatible with all brands</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="Universal AC Remote"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>R32 Refrigerant Gas</h4>
+                                    <span>Eco-friendly cooling gas</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="R32 Refrigerant Gas"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>Copper Pipe Insulation Tube</h4>
+                                    <span>NBR Foam for heat protection</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="Copper Pipe Insulation"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>Brass Flare Nut & Service Valve</h4>
+                                    <span>Leak-proof brass fittings</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="Brass Flare Nut & Valve"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- AC Spare Parts -->
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-microchip"></i></div>
-                    <h3>Dual Capacitor (45+5 MFD)</h3>
-                    <p>High-quality AC dual capacitor. Essential for AC repair and reliable performance.</p>
-                    <div class="card-footer">
-                        <label class="select-product"><input type="checkbox" class="product-checkbox" data-product="Dual Capacitor"> Select</label>
-                        <button class="btn-wa-single" data-product="Dual Capacitor"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                 <!-- Category 2: Electrical -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-title-area">
+                            <div class="accordion-icon"><i class="fas fa-bolt"></i></div>
+                            <div>
+                                <h3>Electrical Products</h3>
+                                <p>MCBs, Wires, Tapes, Switches</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="parts-list">
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>MCB (Miniature Circuit Breaker)</h4>
+                                    <span>6A to 63A Circuit protection</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="MCB"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>PVC Insulation Tape (FR Grade)</h4>
+                                    <span>Flame retardant electrical tape</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="Insulation Tape"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>Line Tester</h4>
+                                    <span>Essential electrical testing tool</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="Line Tester"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>Wire & Cable</h4>
+                                    <span>High-quality copper wiring</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="Wire & Cable"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-toggle-on"></i></div>
-                    <h3>AC Contactor (30A/40A)</h3>
-                    <p>Heavy-duty contactor for AC units. Ensures smooth power supply and protects the compressor.</p>
-                    <div class="card-footer">
-                        <label class="select-product"><input type="checkbox" class="product-checkbox" data-product="AC Contactor"> Select</label>
-                        <button class="btn-wa-single" data-product="AC Contactor"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                <!-- Category 3: Plumbing -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-title-area">
+                            <div class="accordion-icon"><i class="fas fa-tint"></i></div>
+                            <div>
+                                <h3>Plumbing Spare Parts</h3>
+                                <p>Pipes, Valves, Pumps, Fittings</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="parts-list">
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>PVC Pipes & Fittings</h4>
+                                    <span>Durable water supply pipes</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="PVC Pipes"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>Brass Fittings</h4>
+                                    <span>Leak-proof elbows & tees</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="Brass Fittings"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>Water Valves</h4>
+                                    <span>Reliable flow control valves</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="Water Valves"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>Water Pump</h4>
+                                    <span>High-pressure water motors</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="Water Pump"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-satellite-dish"></i></div>
-                    <h3>Universal AC Remote</h3>
-                    <p>All-in-one remote compatible with all major AC brands. Easy to use and reliable.</p>
-                    <div class="card-footer">
-                        <label class="select-product"><input type="checkbox" class="product-checkbox" data-product="Universal AC Remote"> Select</label>
-                        <button class="btn-wa-single" data-product="Universal AC Remote"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                <!-- Category 4: Cloud Fire Reading -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-title-area">
+                            <div class="accordion-icon"><i class="fas fa-cloud"></i></div>
+                            <div>
+                                <h3>Cloud Fire Reading & Automation</h3>
+                                <p>Live monitoring, Panels, BMS</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="parts-list">
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>Cloud Fire Reading System</h4>
+                                    <span>Real-time fire panel monitoring</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="Cloud Fire Reading"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>HVAC Controls</h4>
+                                    <span>Smart thermostats & automation</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="HVAC Controls"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                            <div class="part-row">
+                                <div class="part-info">
+                                    <h4>BMS Integration</h4>
+                                    <span>Building Management System setup</span>
+                                </div>
+                                <button class="btn-wa-single" data-product="BMS Integration"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-circle-notch"></i></div>
-                    <h3>Copper Pipe Insulation</h3>
-                    <p>NBR Foam insulation tube for copper pipes. Prevents heat loss and keeps AC cooling efficient.</p>
-                    <div class="card-footer">
-                        <label class="select-product"><input type="checkbox" class="product-checkbox" data-product="Copper Insulation"> Select</label>
-                        <button class="btn-wa-single" data-product="Copper Insulation"><i class="fab fa-whatsapp"></i> WhatsApp</button>
-                    </div>
-                </div>
+            </div>
+        </div>
+    </section>
 
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-wind"></i></div>
-                    <h3>R32 Refrigerant Gas</h3>
-                    <p>Eco-friendly R32 refrigerant gas. High cooling performance and energy efficiency for modern ACs.</p>
-                    <div class="card-footer">
-                        <label class="select-product"><input type="checkbox" class="product-checkbox" data-product="R32 Gas"> Select</label>
-                        <button class="btn-wa-single" data-product="R32 Gas"><i class="fab fa-whatsapp"></i> WhatsApp</button>
-                    </div>
+    <section class="fire-reading" id="fire-reading">
+        <div class="container fire-grid">
+            <div class="fire-text">
+                <h2>Cloud <i>fire reading</i> — live & intelligent</h2>
+                <p>S.K Tech MEP Solution brings your fire safety data to the cloud. Monitor fire panel status, sensor readings, and alerts from anywhere. Our solution is built for modern buildings that demand real-time visibility.</p>
+                <div class="fire-stats">
+                    <div class="stat"><h4>24/7</h4><span>Cloud monitoring</span></div>
+                    <div class="stat"><h4>< 2s</h4><span>Alert latency</span></div>
+                    <div class="stat"><h4>99.9%</h4><span>Uptime</span></div>
                 </div>
+            </div>
+            <div class="fire-visual">
+                <i class="fas fa-fire-extinguisher"></i>
+                <p><i class="fas fa-cloud" style="margin-right: 8px;"></i> Fire panel → Cloud → You</p>
+                <p style="margin-top: 12px; font-size: 0.85rem; opacity: 0.7;">Secure MQTT / API integration</p>
+            </div>
+        </div>
+    </section>
 
-                <!-- Electrical -->
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-bolt"></i></div>
-                    <h3>MCB (Miniature Circuit Breaker)</h3>
-                    <p>Reliable circuit protection for homes and offices. Available in various ratings (6A to 63A).</p>
-                    <div class="card-footer">
-                        <label class="select-product"><input type="checkbox" class="product-checkbox" data-product="MCB"> Select</label>
-                        <button class="btn-wa-single" data-product="MCB"><i class="fab fa-whatsapp"></i> WhatsApp</button>
-                    </div>
+    <section class="contact-cta" id="contact">
+        <div class="container">
+            <div class="cta-box">
+                <div>
+                    <h2>Ready to read your fire data in the cloud?</h2>
+                    <p>Let S.K Tech MEP Solution connect your fire systems. Get a free consultation and cloud readiness assessment.</p>
                 </div>
+                <div class="cta-actions">
+                    <a href="#" class="btn-primary"><i class="fas fa-paper-plane"></i> Contact us</a>
+                    <a href="#" class="btn-secondary"><i class="fas fa-phone-alt"></i> +91 92700 39539</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                <div class="card">
-                    <div class="card-icon"><i class="fas fa-tape"></i></div>
-                    <h3>PVC Insulation Tap
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <div class="logo-text" style="color: white;">S.K <span style="color: #5fb4e6;">Tech</span></div>
+                    <div class="logo-sub" style="color: #8aaec9;">MEP Solution</div>
+                    <p>Cloud fire reading & MEP engineering for safer, smarter buildings.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Products</h4>
+                    <a href="#products">HVAC & AC Spares</a>
+                    <a href="#products">Electrical Items</a>
+                    <a href="#products">Plumbing Solutions</a>
+                    <a href="#products">Cloud Fire Reading</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Projects</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <a href="mailto:sktechmepsolution@gmail.com"><i class="fas fa-envelope" style="margin-right: 8px;"></i> sktechmepsolution@gmail.com</a>
+                    <a href="tel:+919270039539"><i class="fas fa-phone" style="margin-right: 8px;"></i> +91 92700 39539</a>
+                    <a href="#"><i class="fas fa-map-pin" style="margin-right: 8px;"></i> Bhiwandi, Maharashtra 421302</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 S.K Tech MEP Solution. All rights reserved.</span>
+                <span>Cloud fire reading · HVAC · Electrical · Plumbing</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Accordion Toggle Function
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            // Close other open items (optional - remove this loop if you want multiple open at once)
+            document.querySelectorAll('.accordion-item').forEach(acc => {
+                if (acc !== item) acc.classList.remove('active');
+            });
+            // Toggle current item
+            item.classList.toggle('active');
+        }
+
+        // WhatsApp Integration
+        (function() {
+            const WHATSAPP_NUMBER = "919270039539"; 
+            const waButtons = document.querySelectorAll('.btn-wa-single');
+
+            function buildMessage(product) {
+                let msg = "Hello S.K Tech MEP Solution,%0A%0AI want a price quotation for:%0A";
+                msg += "• " + encodeURIComponent(product) + "%0A";
+                msg += "%0APlease share your best price.";
+                return msg;
+            }
+
+            waButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const product = this.dataset.product;
+                    if (!product) return;
+                    const message = buildMessage(product);
+                    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+                    window.open(url, '_blank');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
+
+
+                            
