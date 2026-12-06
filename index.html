@@ -82,8 +82,15 @@
         .part-info h4 { font-size: 1.05rem; font-weight: 700; color: #0a1e2b; margin-bottom: 4px; }
         .part-info span { font-size: 0.85rem; color: #647f96; background: #eef2f6; padding: 2px 8px; border-radius: 10px; }
         
+        /* Custom Input Row (Any Other Product) */
+        .custom-product-row { flex-direction: column; align-items: stretch; gap: 12px; background: #e9f2fa; border-color: #b8d4e9; margin-top: 10px; }
+        .custom-product-row h4 { color: #0a5c8c; }
+        .custom-input-group { display: flex; gap: 10px; }
+        .custom-input-group input { flex: 1; padding: 12px 16px; border: 1px solid #b8d4e9; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.95rem; outline: none; transition: border 0.2s; }
+        .custom-input-group input:focus { border-color: #0a5c8c; box-shadow: 0 0 0 3px rgba(10,92,140,0.1); }
+        
         /* Individual WhatsApp Button */
-        .btn-wa-single { background: #25D366; color: white; border: none; padding: 10px 20px; border-radius: 40px; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: 0.2s; text-decoration: none; box-shadow: 0 4px 10px rgba(37,211,102,0.2); white-space: nowrap; }
+        .btn-wa-single { background: #25D366; color: white; border: none; padding: 10px 20px; border-radius: 40px; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: 0.2s; text-decoration: none; box-shadow: 0 4px 10px rgba(37,211,102,0.2); white-space: nowrap; }
         .btn-wa-single:hover { background: #128C7E; transform: scale(1.02); box-shadow: 0 6px 14px rgba(37,211,102,0.4); }
         
         /* Fire Reading Banner */
@@ -139,6 +146,11 @@
             .parts-list { padding: 10px 15px 20px 15px; }
             .part-row { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; }
             .btn-wa-single { width: 100%; justify-content: center; }
+            
+            /* Custom Input Row Mobile */
+            .custom-input-group { flex-direction: column; }
+            .custom-input-group input { width: 100%; }
+            .custom-input-group button { width: 100%; }
         }
     </style>
 </head>
@@ -250,13 +262,25 @@
                                     <h4>Brass Flare Nut & Service Valve</h4>
                                     <span>Leak-proof brass fittings</span>
                                 </div>
-                                <button class="btn-wa-single" data-product="Brass Flare Nut & Valve"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                                 <button class="btn-wa-single" data-product="Brass Flare Nut & Valve"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                            
+                            <!-- Any Other HVAC Product -->
+                            <div class="part-row custom-product-row">
+                                <div class="part-info">
+                                    <h4><i class="fas fa-plus-circle" style="margin-right: 6px;"></i> Any Other HVAC Product</h4>
+                                    <span>Type the part name if not listed above</span>
+                                </div>
+                                <div class="custom-input-group">
+                                    <input type="text" class="custom-input" placeholder="Enter product name...">
+                                    <button class="btn-wa-single btn-custom-wa" data-category="HVAC"><i class="fab fa-whatsapp"></i> Send</button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                 <!-- Category 2: Electrical -->
+                <!-- Category 2: Electrical -->
                 <div class="accordion-item">
                     <div class="accordion-header" onclick="toggleAccordion(this)">
                         <div class="accordion-title-area">
@@ -297,6 +321,18 @@
                                     <span>High-quality copper wiring</span>
                                 </div>
                                 <button class="btn-wa-single" data-product="Wire & Cable"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+
+                            <!-- Any Other Electrical Product -->
+                            <div class="part-row custom-product-row">
+                                <div class="part-info">
+                                    <h4><i class="fas fa-plus-circle" style="margin-right: 6px;"></i> Any Other Electrical Item</h4>
+                                    <span>Type the part name if not listed above</span>
+                                </div>
+                                <div class="custom-input-group">
+                                    <input type="text" class="custom-input" placeholder="Enter product name...">
+                                    <button class="btn-wa-single btn-custom-wa" data-category="Electrical"><i class="fab fa-whatsapp"></i> Send</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -344,6 +380,18 @@
                                 </div>
                                 <button class="btn-wa-single" data-product="Water Pump"><i class="fab fa-whatsapp"></i> Ask Price</button>
                             </div>
+
+                            <!-- Any Other Plumbing Product -->
+                            <div class="part-row custom-product-row">
+                                <div class="part-info">
+                                    <h4><i class="fas fa-plus-circle" style="margin-right: 6px;"></i> Any Other Plumbing Item</h4>
+                                    <span>Type the part name if not listed above</span>
+                                </div>
+                                <div class="custom-input-group">
+                                    <input type="text" class="custom-input" placeholder="Enter product name...">
+                                    <button class="btn-wa-single btn-custom-wa" data-category="Plumbing"><i class="fab fa-whatsapp"></i> Send</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -382,6 +430,17 @@
                                     <span>Building Management System setup</span>
                                 </div>
                                 <button class="btn-wa-single" data-product="BMS Integration"><i class="fab fa-whatsapp"></i> Ask Price</button>
+                            </div>
+                              <!-- Any Other Cloud Product -->
+                            <div class="part-row custom-product-row">
+                                <div class="part-info">
+                                    <h4><i class="fas fa-plus-circle" style="margin-right: 6px;"></i> Any Other Cloud / Automation</h4>
+                                    <span>Type the part name if not listed above</span>
+                                </div>
+                                <div class="custom-input-group">
+                                    <input type="text" class="custom-input" placeholder="Enter product name...">
+                                    <button class="btn-wa-single btn-custom-wa" data-category="Cloud"><i class="fab fa-whatsapp"></i> Send</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -465,7 +524,7 @@
         // Accordion Toggle Function
         function toggleAccordion(header) {
             const item = header.parentElement;
-            // Close other open items (optional - remove this loop if you want multiple open at once)
+            // Close other open items
             document.querySelectorAll('.accordion-item').forEach(acc => {
                 if (acc !== item) acc.classList.remove('active');
             });
@@ -476,29 +535,46 @@
         // WhatsApp Integration
         (function() {
             const WHATSAPP_NUMBER = "919270039539"; 
-            const waButtons = document.querySelectorAll('.btn-wa-single');
-
-            function buildMessage(product) {
-                let msg = "Hello S.K Tech MEP Solution,%0A%0AI want a price quotation for:%0A";
-                msg += "• " + encodeURIComponent(product) + "%0A";
-                msg += "%0APlease share your best price.";
-                return msg;
-            }
-
+            
+            // 1. Handle standard "Ask Price" buttons
+            const waButtons = document.querySelectorAll('.btn-wa-single:not(.btn-custom-wa)');
             waButtons.forEach(btn => {
                 btn.addEventListener('click', function(e) {
                     e.preventDefault();
                     const product = this.dataset.product;
                     if (!product) return;
-                    const message = buildMessage(product);
-                    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
-                    window.open(url, '_blank');
+                    let msg = "Hello S.K Tech MEP Solution,%0A%0AI want a price quotation for:%0A";
+                    msg += "• " + encodeURIComponent(product) + "%0A";
+                    msg += "%0APlease share your best price.";
+                    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+                });
+            });
+
+            // 2. Handle Custom "Any Other Product" buttons
+            const customWaButtons = document.querySelectorAll('.btn-custom-wa');
+            customWaButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const category = this.dataset.category;
+                    // Find the input field right next to this button
+                    const inputField = this.parentElement.querySelector('.custom-input');
+                    const customProduct = inputField.value.trim();
+
+                    if (!customProduct) {
+                        alert("Please type the product name first!");
+                        inputField.focus();
+                        return;
+                    }
+
+                    let msg = "Hello S.K Tech MEP Solution,%0A%0AI am looking for a custom product in " + category + ":%0A";
+                    msg += "• " + encodeURIComponent(customProduct) + "%0A";
+                    msg += "%0APlease share your best price and availability.";
+                    
+                    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
                 });
             });
         })();
     </script>
 </body>
 </html>
-
-
-                            
+                                
